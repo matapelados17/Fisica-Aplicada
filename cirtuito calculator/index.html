@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Ley de Ohm | Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>Simulador de Ley de Ohm</h1>
+            <p>Laboratorio Virtual de Circuitos Eléctricos</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="card circuit-display">
+                <div class="card-header">Esquema del Circuito Activo</div>
+                <div class="img-container">
+                    <img src="imagenes/Circuito serie.jpg" alt="Circuito" id="main-circuit-img">
+                    <span id="circuit-type-label" class="badge">Modo: SERIE</span>
+                </div>
+            </div>
+
+            <div class="card controls">
+                <div class="card-header">Configuración de Valores</div>
+                
+                <div class="input-group full">
+                    <label for="voltaje">Voltaje de Fuente (V)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="voltaje" value="9" step="0.1">
+                        <span class="unit">V</span>
+                    </div>
+                </div>
+                
+                <div class="resistor-grid">
+                    <div class="input-group">
+                        <label for="r1">R1 (kΩ)</label>
+                        <input type="number" id="r1" value="10" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="r2">R2 (kΩ)</label>
+                        <input type="number" id="r2" value="2" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="r3">R3 (kΩ)</label>
+                        <input type="number" id="r3" value="1" step="0.01">
+                    </div>
+                    <div class="input-group" id="container-r4" style="display: none;">
+                        <label for="r4">R4 (kΩ)</label>
+                        <input type="number" id="r4" value="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button onclick="calcular('serie')" class="btn btn-serie">Serie</button>
+                    <button onclick="calcular('paralelo')" class="btn btn-paralelo">Paralelo</button>
+                    <button onclick="calcular('mixto')" class="btn btn-mixto">Mixto (c)</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultado" class="result-card">
+            <div class="placeholder-text">Selecciona un modo para calcular los resultados</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
